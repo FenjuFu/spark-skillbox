@@ -108,3 +108,22 @@ The GPU container path is implemented but has **not** been run in the current en
 - Real W7900D SGLang + Spark checkpoint + registry-installed bundle: pending. Run the check, save the real
   trace and record exact image, model revision, device and CLI installation metadata.
 - `--mock` is opt-in; a missing or incompatible model causes failure rather than falling back.
+
+## 4. Registry release from a connected CI runner (optional)
+
+The [SkillHub registry release workflow](../.github/workflows/skillhub-release.yml)
+packages the four exact versioned skills on every matching push; the preflight
+installs the pinned official CLI but does not access account credentials.
+Registry operations run **only** through an explicit manual dispatch on `main`.
+Set repository Actions secrets `SKILLHUB_TOKEN` (short-lived, user-authorized) and
+`SKILLHUB_NAMESPACE` (personal `usr-...` namespace). Never paste the token into
+a commit, a public log, or the competition bundle. Remove the secret/revoke the
+token after the intended operation.
+
+Select `publish` with `all` (or select one package on recovery). Submissions are
+private, no overwrite/retry is attempted, and a successful CLI exit indicates only
+acceptance, not approval. Check the actual registry review state before retrying
+or invoking `verify`; `verify` downloads all four exact packages, verifies their
+CLI-generated provenance and executes the offline mock check using those installed bytes.
+No registry artifacts or identity details are publicly uploaded as CI artifacts.
+This path is distinct from actual GPU inference.

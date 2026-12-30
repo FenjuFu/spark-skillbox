@@ -1,0 +1,64 @@
+name: SkillHub registry release
+on:
+  push:
+    paths:
+      - '.github/workflows/skillhub-release.yml'
+      - 'scripts/skillhub-release.sh'
+      - 'scripts/pack-skills.py'
+      - 'skills/**'
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: 'Submit private packages, or verify all four after registry approval'
+        required: true
+        type: choice
+        options: [publish, verify]
+      package:
+        description: 'Select all four packages, or one package to submit'
+        required: true
+        type: choice
+        default: all
+        options: [all, action-items, csv-summary, document-search, text-stats]
+permissions:
+  contents: read
+jobs:
+  package-preflight:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python scripts/pack-skills.py --dest "$RUNNER_TEMP/skills"
+      - run: bash -n scripts/skillhub-release.sh
+      - name: Install pinned official CLI
+        run: npm install -g @astron-team/skillhub@0.3.2
+      - run: skillhub version
+  registry:
+    # Push and PR must never create a published skill or access a token.
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: package-preflight
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: skillhub-registry-release
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install -g @astron-team/skillhub@0.3.2
+      - name: Run explicitly authorized private registry operation
+        env:
+          SKILLHUB_TOKEN: ${{ secrets.SKILLHUB_TOKEN }}
+          SKILLHUB_NAMESPACE: ${{ secrets.SKILLHUB_NAMESPACE }}
+          OPERATION: ${{ inputs.operation }}
+          PACKAGE: ${{ inputs.package }}
+        run: bash scripts/skillhub-release.sh "$OPERATION" "$PACKAGE"

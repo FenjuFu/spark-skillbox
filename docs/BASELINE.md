@@ -42,3 +42,12 @@ No performance or accuracy improvement is claimed. No actual registry metadata w
 Personal SkillHub namespace confirmed in the registry UI; the concrete namespace ID is not committed to the public repo.
 See [offline deployment instructions](OFFLINE.md). At competition start pin the final pre-competition commit,
 including any other preparatory work completed before 2027-01-11, and record all eligible new changes separately.
+
+## 2026-12-30: registry publication packaging and connected release workflow
+
+Post-v2 preparatory work: deterministic ZIP builder, official CLI GitHub Actions
+preflight, explicitly dispatched private publication/registry-install verification,
+with no registry credentials in source. The original v1/v2 snapshots remain fixed.
+This connected preparation path is not part of the offline judging runtime.
+Registry upload through the web file chooser was not confirmed; CLI submission/review
+and genuine GPU execution must be recorded separately when observed.
