@@ -39,8 +39,9 @@ done
 
 Check the CLI help and actual review state; if the registry rewrites versions or slug names, do not bypass the
 pinned-package check. Wait until the exact four 0.2.0 packages are installable. For judging, copy
-installed assets, not a token or login session. This is the tested CLI **command contract**, not evidence
-of the actual registry publication. Keep the installed target private until authorized to distribute.
+installed assets, not a token or login session. The four private 0.2.0 packages were published and successfully reinstalled on 2026-12-30;
+see the [actual verification run](https://github.com/FenjuFu/spark-skillbox/actions/runs/52706223475).
+Keep the installed target private until authorized to distribute.
 
 ```bash
 python3 -m skillbox.bundle install-skills --namespace "$SKILLHUB_NAMESPACE" \
@@ -103,7 +104,9 @@ The GPU container path is implemented but has **not** been run in the current en
 
 - Local stdlib unit/integration tests: 25/25 passed.
 - Native Spark API round trip: loopback HTTP test double, genuine local CSV execution, tool IDs and usage.
-- Installed-package provenance: simulated CLI boundary with actual reviewed package files; no live registry result.
+- Installed-package provenance: simulated CLI boundary fixture plus actual official CLI download of four private
+  v0.2.0 packages, verified source bytes and metadata, registry-staged offline mock check (connected CI runner).
+  [Registry evidence](../results/precompetition-registry-checks.json).
 - Isolated namespace mock check: only loopback interface present, answer `revenue sum = 400`; no model.
 - Real W7900D SGLang + Spark checkpoint + registry-installed bundle: pending. Run the check, save the real
   trace and record exact image, model revision, device and CLI installation metadata.

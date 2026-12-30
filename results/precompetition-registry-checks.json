@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-30",
+  "scope": "Pre-competition registry publication and installation; not model inference",
+  "workflow_source_commit": "54078cc4ffa4c28e81c4ed4404d7ad86f63b854e",
+  "registry": "https://skill.xfyun.cn",
+  "cli": "@astron-team/skillhub@0.3.2",
+  "namespace_type": "personal",
+  "visibility": "private",
+  "package_version": "0.2.0",
+  "packages": [
+    {"name":"action-items","cli_submission":"passed","registry_ui":"published","installation":"passed"},
+    {"name":"csv-summary","cli_submission":"passed","registry_ui":"published","installation":"passed"},
+    {"name":"document-search","cli_submission":"passed","registry_ui":"published","installation":"passed"},
+    {"name":"text-stats","cli_submission":"passed","registry_ui":"published","installation":"passed"}
+  ],
+  "publish_workflow": {
+    "url": "https://github.com/FenjuFu/spark-skillbox/actions/runs/52704621901",
+    "conclusion": "success",
+    "note": "CLI submission acceptance followed by private publication verified in registry UI"
+  },
+  "verify_workflow": {
+    "url": "https://github.com/FenjuFu/spark-skillbox/actions/runs/52706223475",
+    "conclusion": "success",
+    "log_excerpt": "All four packages installed from SkillHub; verified registry provenance and offline mock task.",
+    "exact_version_metadata": "passed",
+    "reviewed_source_byte_verification": "passed",
+    "registry_required_bundle_integrity": "passed",
+    "registry_staged_mock_check": "passed",
+    "network_isolation_of_this_run": "not demonstrated; connected runner"
+  },
+  "credentials": {
+    "skillhub_token_revoked": true,
+    "github_token_secret_removal": "pending additional account verification",
+    "credentials_committed": false
+  },
+  "real_sglang_rocm_inference": "not run",
+  "model_performance_benchmark": "not run"
+}

@@ -5,8 +5,10 @@ Personal developer team project, not an official iFLYTEK product.
 
 **Pre-competition v0.2.0 (2026-12-30):** Spark native tool-call protocol, four reviewed
 versioned executable skill packages, integrity-locked offline staging and AMD launch/check scripts.
-25 tests pass; the packaged mock runs in an isolated Linux network namespace. **Real GPU inference
-and live SkillHub registry publication/installation are not verified**. No claimed model benchmark.
+25 tests pass; the packaged mock runs in an isolated Linux network namespace. On 2026-12-30,
+all four private SkillHub v0.2.0 packages were published and reinstalled with the pinned official CLI;
+registry provenance, reviewed bytes, and the registry-staged offline mock check passed.
+**Real Spark-X2.6 inference on AMD ROCm remains unverified.** No claimed model benchmark.
 
 ## Quick offline check (no weights, no SGLang, Python 3.10+)
 
@@ -49,7 +51,10 @@ the offline runtime reads the resulting files and verifies their metadata and ha
 
 Publication is separate and requires the namespace owner's permissions. Registry metadata alone
 does not prove an actual install; the unit test mocks the CLI boundary and labels that origin as a test fixture.
-The personal namespace was identified in the live UI; publication and downloading the four packages remain pending.
+On 2026-12-30 the private personal-namespace publication was confirmed in the registry UI, and
+the [official CLI install verification](https://github.com/FenjuFu/spark-skillbox/actions/runs/52706223475)
+passed for all four exact packages. These private packages require authorized online staging; judging uses
+the staged local bundle, not the registry, and no credentials are needed at runtime.
 See the [guide](docs/OFFLINE.md) and [official CLI](https://github.com/iflytek/skillhub/blob/main/cli/README.md).
 
 ## Evaluation
@@ -76,6 +81,7 @@ Missing usage is null. Review string matches before claiming semantic evaluation
 - `tests/`: deterministic, native-protocol and offline bundle tests
 - `docs/BASELINE.md`: immutable original and v2 pre-competition baseline records
 - `results/precompetition-v2-checks.json`: measured local acceptance evidence
+- `results/precompetition-registry-checks.json`: actual registry publication/install verification evidence
 
 See [competition rules](https://datawhalechina.github.io/zero-to-sglang/ch/hackathon/rules.html).
 Everything in this version predates the build week; only subsequent eligible additions may be submitted as competition work.
