@@ -21,3 +21,24 @@ Recorded 2026-12-30 (Beijing time), before the 2027-01-11 start. The baseline is
 ## Scoring caveat
 
 The smoke fixture confirms plumbing, not real model quality. No-skill tasks depend on workspace data unavailable to the model by design. Exact substring scoring is intentionally simple and may produce false positives; add semantic/structured matchers and artifact validation during competition. Do not claim AMD acceleration or measured inference throughput until tested.
+
+## v0.2.0 update — 2026-12-30 (pre-competition)
+
+The original baseline remains immutable at [f181dd3f2475f703c454d6c36f89733ca16347ca](https://github.com/FenjuFu/spark-skillbox/commit/f181dd3f2475f703c454d6c36f89733ca16347ca)
+and branch `pre-competition-baseline`. The v2 snapshot is recorded separately at branch
+`pre-competition-baseline-v2`. Both predate official development and are not competition-created work.
+
+New pre-competition content:
+- Spark native OpenAI tool-call and result-message loop, configurable thinking effort and explicit legacy JSON mode.
+- Four publishable v0.2.0 packages with reviewed declarative tool contracts; safe local handler dispatch,
+  versioned official CLI installation command, identity/hash checks and no arbitrary downloaded code.
+- Asset staging, immutable-file inventory, staged checkpoint checks, Spark parser/template startup,
+  strict bundle-only skill roots, GPU container launch with network none, no automatic downloads.
+- 25 deterministic tests; native HTTP protocol double; CLI command boundary fixture; true isolated-network
+  **mock** launch. [Local test evidence](../results/precompetition-v2-checks.json).
+
+Limitations: real SGLang/ROCm, real model weights, and actual live SkillHub publication/install have not been run.
+No performance or accuracy improvement is claimed. No actual registry metadata was fabricated.
+Personal SkillHub namespace confirmed in the registry UI; the concrete namespace ID is not committed to the public repo.
+See [offline deployment instructions](OFFLINE.md). At competition start pin the final pre-competition commit,
+including any other preparatory work completed before 2027-01-11, and record all eligible new changes separately.

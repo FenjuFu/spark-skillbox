@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-30",
+  "scope": "pre-competition local protocol/packaging tests only; no LLM or live registry inference",
+  "unit_tests": {
+    "passed": 25,
+    "total": 25
+  },
+  "isolated_network_namespace": {
+    "command": "unshare -Urn bash -c 'cat /proc/net/dev; bash scripts/start.sh --mock --bundle /tmp/spark-skillbox-bundle-v2 --check'",
+    "interfaces": [
+      "lo"
+    ],
+    "passed": true,
+    "answer": "revenue sum = 400",
+    "backend": "mock"
+  },
+  "mock_protocol_evaluation": {
+    "no_skills": {
+      "total": 12,
+      "passed": 0,
+      "completion_rate": 0.0,
+      "median_latency_ms": 0.01,
+      "mean_reported_tokens": null,
+      "token_usage_available_rows": 0,
+      "successful_skill_calls": 0
+    },
+    "skills": {
+      "total": 12,
+      "passed": 12,
+      "completion_rate": 1.0,
+      "median_latency_ms": 0.235,
+      "mean_reported_tokens": null,
+      "token_usage_available_rows": 0,
+      "successful_skill_calls": 12
+    }
+  },
+  "real_sglang_rocm": "not run",
+  "live_skillhub_install": "not run; CLI boundary fixture only",
+  "model_weights": "not present"
+}

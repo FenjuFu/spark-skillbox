@@ -12,3 +12,9 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -v
       - run: python -m skillbox.cli --backend mock eval
+      - name: Stage and verify offline bundle
+        run: |
+          python -m skillbox.bundle stage --dest "$RUNNER_TEMP/skillbox-bundle"
+          python -m skillbox.bundle verify --bundle "$RUNNER_TEMP/skillbox-bundle"
+      - name: Run disconnected mock smoke (isolated Linux network namespace)
+        run: sudo unshare --net bash scripts/start.sh --mock --bundle "$RUNNER_TEMP/skillbox-bundle" --check

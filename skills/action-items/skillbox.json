@@ -1,0 +1,19 @@
+{
+  "format": "spark-skillbox/v1",
+  "name": "action-items",
+  "handler": "action-items",
+  "version": "0.2.0",
+  "description": "Extract unchecked task items from a local Markdown checklist.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "file": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "file"
+    ],
+    "additionalProperties": false
+  }
+}

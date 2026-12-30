@@ -1,69 +1,81 @@
 # Spark SkillBox
 
-A local-first, skill-augmented workspace agent for Build on SGLang 2027. Personal developer team project, not an official iFLYTEK product.
+A local-first, skill-augmented workspace agent for Build on SGLang 2027.
+Personal developer team project, not an official iFLYTEK product.
 
-**Status:** pre-competition baseline (2026-12-30). Mock and HTTP protocol tests only; real Spark-X2.6 inference on AMD ROCm is pending. This is not a competition submission or a scored model benchmark.
+**Pre-competition v0.2.0 (2026-12-30):** Spark native tool-call protocol, four reviewed
+versioned executable skill packages, integrity-locked offline staging and AMD launch/check scripts.
+25 tests pass; the packaged mock runs in an isolated Linux network namespace. **Real GPU inference
+and live SkillHub registry publication/installation are not verified**. No claimed model benchmark.
 
-## What runs
-
-- Local web interface and CLI; no runtime pip/npm dependencies for the harness.
-- SGLang OpenAI-compatible chat adapter (loopback only; no external API fallback).
-- Four deterministic workspace skills: CSV summary, document search, text statistics, Markdown action items.
-- SkillHub-compatible `SKILL.md` packages, installed-directory discovery, CLI metadata provenance, and explicit allowlisted handlers.
-- Controlled with/without-skill evaluation over 12 synthetic tasks; latency, reported token usage and per-task traces.
-- No shell execution of downloaded packages, no arbitrary network access, no workspace path traversal.
-
-## Offline smoke test
-
-Python 3.10+ required. All assets and fixture files are local.
+## Quick offline check (no weights, no SGLang, Python 3.10+)
 
 ```bash
 python3 -m unittest discover -s tests -v
+python3 -m skillbox.bundle stage --dest ./offline-bundle
+bash scripts/start.sh --mock --bundle ./offline-bundle --check
+bash scripts/start.sh --mock --bundle ./offline-bundle
+# http://127.0.0.1:8080
+```
+
+The mock exercises deterministic real file operations, not model inference. On Linux,
+if supported: `unshare -Urn bash scripts/start.sh --mock --bundle ./offline-bundle --check`.
+It must produce `passed: true` and `revenue sum = 400`.
+
+## Real Spark-X2.6 on SGLang
+
+Use the competition-provided AMD ROCm image, staged model snapshot, and exact image digest.
+Official model cards: [4B](https://huggingface.co/XHToken/Spark-X2.6-4B) / [1.7B](https://huggingface.co/XHToken/Spark-X2.6-1.7B).
+Spark uses `spark25` tool parser, `qwen3` reasoning parser, and local `chat_template.jinja`.
+The launch validates weights/tokenizer/shards, checks SGLang options, starts on loopback,
+and waits for both health and the expected served model. It never falls back to a cloud API or mock.
+Native mode sends OpenAI-compatible tools, returns tool-call IDs and results to the model,
+and defaults to thinking off for short bounded tasks. `SPARK_THINKING=low|high` and
+`SPARK_PROTOCOL=json` are explicit comparison options, not automatic fallbacks.
+The official model card's documented SGLang examples do not establish compatibility
+with this competition's AMD image. Validate model architecture, parser and template on the actual ROCm image.
+
+See [offline deployment guide](docs/OFFLINE.md) for the exact online staging and offline execution
+commands including isolated GPU container check.
+
+## SkillHub
+
+The four folders in `skills/` are complete SkillHub-compatible packages, version 0.2.0:
+`SKILL.md` and a reviewed `skillbox.json` execution contract. The runtime implements the
+trusted local handlers; it never executes a downloaded script or blindly follows package prose.
+Installed packages must match the checked-in reviewed bytes, including tool schemas and argument constraints,
+to enter a verified bundle. The official CLI staging command uses an explicit namespace, version and registry;
+the offline runtime reads the resulting files and verifies their metadata and hashes.
+
+Publication is separate and requires the namespace owner's permissions. Registry metadata alone
+does not prove an actual install; the unit test mocks the CLI boundary and labels that origin as a test fixture.
+The personal namespace was identified in the live UI; publication and downloading the four packages remain pending.
+See the [guide](docs/OFFLINE.md) and [official CLI](https://github.com/iflytek/skillhub/blob/main/cli/README.md).
+
+## Evaluation
+
+```bash
 python3 -m skillbox.cli --backend mock eval --out runs/mock.json
-bash scripts/start.sh --mock
-# open http://127.0.0.1:8080
+# Real model (from an already running, verified SGLang endpoint):
+python3 -m skillbox.cli --backend sglang --model spark2.6 --protocol native \
+  --skills-only --skill-dir offline-bundle/skills eval --out runs/4b.json
 ```
 
-Mock is a rule-based protocol stub, not a model; a mock pass rate only tests wiring, not Skill uplift.
-
-## Real SGLang
-
-On the competition-provided ROCm/SGLang image, stage the full local checkpoint and dependencies **before** disconnecting the internet. Confirm the image supports Spark-X2.6 architecture and ROCm target; this is untested here. Model docs: [4B](https://huggingface.co/XHToken/Spark-X2.6-4B), [1.7B](https://huggingface.co/XHToken/Spark-X2.6-1.7B). The upstream examples use Spark-specific template/parser options, so inspect the official SGLang build and model files; the starter uses JSON-in-text planning instead of native tool-call parsing. No CUDA image is assumed.
-
-```bash
-export MODEL_PATH=/absolute/local/path/Spark-X2.6-4B
-export MODEL_NAME=spark2.6
-bash scripts/start.sh
-# Or with your verified running server:
-bash scripts/start.sh --existing-server
-python3 -m skillbox.cli --backend sglang --model spark2.6 eval --out runs/4b.json
-```
-
-Run 1.7B and 4B sequentially with identical task set, prompt strategy, decoding settings, and max steps; save separate reports. The no-skill arm has no tool access, so this is a capability-ablation, not a claim of training improvement. Wall latency includes model and tool work. Missing usage is null, not zero. Review string checks before treating them as robust semantic scoring.
-
-## SkillHub integration
-
-Each `skills/<name>/SKILL.md` uses the standard package shape. [SkillHub CLI docs](https://github.com/iflytek/skillhub/blob/main/docs/skillhub/en/guide/cli.md) document custom directories and installed metadata:
-
-```bash
-# Optional staging step: only after these packages are published to your namespace.
-# Requires a previously installed/authenticated SkillHub CLI and network/local registry.
-skillhub install team/csv-summary --version 0.1.0 --dir ./installed-skills
-# Runtime discovery is offline. Only known built-in names have executable handlers:
-python3 -m skillbox.cli --backend mock --skill-dir ./installed-skills skills
-python3 -m skillbox.cli --backend mock --skill-dir ./installed-skills run "Compute sum revenue in sales.csv"
-```
-
-The package names above are examples, not published coordinates. Live registry publishing/install is not yet tested; bundle execution and CLI metadata fixture are tested. Third-party SKILL.md prose is not executed; only fixed handler schemas are sent to the model.
+12 synthetic tasks, skills vs no-skill, reported token use, latency and traces.
+The no-skill arm cannot see workspace files; it is a capability ablation, not model training uplift.
+Use the same prompts, model revision, hardware and decode parameters per comparison.
+Missing usage is null. Review string matches before claiming semantic evaluation quality.
 
 ## Repository map
 
-- `skillbox/`: model adapters, local skills, bounded Agent loop, CLI, evaluation, local HTTP server
-- `skills/`: publishable SkillHub-style package metadata
-- `fixtures/`: fully synthetic evaluation data + 12 tasks
-- `scripts/start.sh`: offline launch command
-- `web/`: local UI
-- `tests/`: deterministic unit/protocol checks
-- `docs/BASELINE.md`: pre-competition inventory and next steps
+- `skillbox/`: native/JSON adapters, skill contracts, local execution, CLI, evaluation, web app, bundle tooling
+- `skills/`: four publishable versioned skill packages
+- `fixtures/`: synthetic task data
+- `scripts/start.sh`: on-host one-click launch
+- `scripts/container-check.sh`: digest-pinned, no-pull, network-none ROCm container check
+- `tests/`: deterministic, native-protocol and offline bundle tests
+- `docs/BASELINE.md`: immutable original and v2 pre-competition baseline records
+- `results/precompetition-v2-checks.json`: measured local acceptance evidence
 
-See [competition rules](https://datawhalechina.github.io/zero-to-sglang/ch/hackathon/rules.html). All code in this baseline predates the build week; later evaluated additions must be reported separately.
+See [competition rules](https://datawhalechina.github.io/zero-to-sglang/ch/hackathon/rules.html).
+Everything in this version predates the build week; only subsequent eligible additions may be submitted as competition work.

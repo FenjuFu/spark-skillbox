@@ -11,10 +11,14 @@ def parser():
     p.add_argument("--backend",choices=["mock","sglang"],default="sglang")
     p.add_argument("--endpoint",default="http://127.0.0.1:30000/v1")
     p.add_argument("--model",default="spark2.6")
+    p.add_argument("--protocol",choices=["native","json"],default="native")
+    p.add_argument("--thinking",choices=["off","low","high"],default="off")
     p.add_argument("--workspace",type=Path,default=ROOT/"fixtures")
     p.add_argument("--skill-dir",type=Path,action="append",default=[])
+    p.add_argument("--skills-only",action="store_true",help="Do not load repo-bundled skills; use explicit --skill-dir")
     sub=p.add_subparsers(dest="command",required=True)
     sub.add_parser("skills")
+    sub.add_parser("check",help="Validate end-to-end execution of a known local task")
     r=sub.add_parser("run")
     r.add_argument("task")
     r.add_argument("--no-skills",action="store_true")
@@ -49,14 +53,19 @@ def evaluate(model, tasks, workspace, roots):
 
 def main():
     a=parser().parse_args()
-    roots=[ROOT/"skills",*a.skill_dir]
-    model=MockModel() if a.backend=="mock" else SGLangModel(a.endpoint,a.model)
+    roots=[*([] if a.skills_only else [ROOT/"skills"]),*a.skill_dir]
+    model=MockModel() if a.backend=="mock" else SGLangModel(a.endpoint,a.model,protocol=a.protocol,thinking=a.thinking)
     if a.command=="serve":
         from .web import serve
         serve(model,a.workspace,roots,a.port)
         return
     if a.command=="skills":
         result=discover(roots)
+    elif a.command=="check":
+        result=run_agent("Compute sum revenue in sales.csv and report the number.",model,a.workspace,roots)
+        ok=result["status"]=="ok" and "400" in result["answer"] and any(t["type"]=="skill" and t["ok"] and t["skill"]=="csv-summary" and "400" in t["result"] for t in result["trace"])
+        print(json.dumps({"passed":ok,**result},ensure_ascii=False,indent=2))
+        raise SystemExit(0 if ok else 1)
     elif a.command=="run":
         result=run_agent(a.task,model,a.workspace,roots,use_skills=not a.no_skills)
     else:

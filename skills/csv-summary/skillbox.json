@@ -1,0 +1,32 @@
+{
+  "format": "spark-skillbox/v1",
+  "name": "csv-summary",
+  "handler": "csv-summary",
+  "version": "0.2.0",
+  "description": "Summarize a named CSV column using sum, mean or count.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "file": {
+        "type": "string"
+      },
+      "column": {
+        "type": "string"
+      },
+      "operation": {
+        "type": "string",
+        "enum": [
+          "sum",
+          "mean",
+          "count"
+        ]
+      }
+    },
+    "required": [
+      "file",
+      "column",
+      "operation"
+    ],
+    "additionalProperties": false
+  }
+}

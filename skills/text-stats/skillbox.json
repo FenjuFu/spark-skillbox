@@ -1,0 +1,28 @@
+{
+  "format": "spark-skillbox/v1",
+  "name": "text-stats",
+  "handler": "text-stats",
+  "version": "0.2.0",
+  "description": "Count words, lines or characters in a local UTF-8 document.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "file": {
+        "type": "string"
+      },
+      "metric": {
+        "type": "string",
+        "enum": [
+          "words",
+          "lines",
+          "characters"
+        ]
+      }
+    },
+    "required": [
+      "file",
+      "metric"
+    ],
+    "additionalProperties": false
+  }
+}

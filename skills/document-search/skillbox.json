@@ -1,0 +1,23 @@
+{
+  "format": "spark-skillbox/v1",
+  "name": "document-search",
+  "handler": "document-search",
+  "version": "0.2.0",
+  "description": "Find lines containing a literal keyword in UTF-8 text or Markdown.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "file": {
+        "type": "string"
+      },
+      "keyword": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "file",
+      "keyword"
+    ],
+    "additionalProperties": false
+  }
+}

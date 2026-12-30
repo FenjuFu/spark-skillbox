@@ -1,4 +1,5 @@
 import json
+import shutil
 import tempfile
 import threading
 import unittest
@@ -39,9 +40,9 @@ class CoreTests(unittest.TestCase):
         self.assertEqual(parse_action('<think>private</think>{"action":"final","answer":"ok"}')["answer"],"ok")
     def test_metadata(self):
         with tempfile.TemporaryDirectory() as tmp:
-            skill=Path(tmp)/"text-stats"; skill.mkdir(); (skill/"SKILL.md").write_text("---\nname: text-stats\ndescription: Count words\n---\n")
+            skill=Path(tmp)/"text-stats"; shutil.copytree(ROOT/"skills/text-stats",skill)
             (skill/".skillhub").mkdir(); (skill/".skillhub/metadata.json").write_text('{"namespace":"team","slug":"text-stats","version":"1.0.0"}')
-            self.assertEqual(discover([Path(tmp)])["text-stats"]["version"],"1.0.0")
+            self.assertEqual(discover([Path(tmp)])["text-stats"]["source"],"invalid-metadata")
     def test_eval(self):
         tasks=json.loads((ROOT/"fixtures/tasks.json").read_text())
         out=evaluate(MockModel(),tasks,ROOT/"fixtures",[ROOT/"skills"])
@@ -61,7 +62,7 @@ class CoreTests(unittest.TestCase):
         srv=HTTPServer(("127.0.0.1",0),Stub)
         thread=threading.Thread(target=srv.serve_forever,daemon=True);thread.start()
         try:
-            model=SGLangModel(f"http://127.0.0.1:{srv.server_port}/v1")
+            model=SGLangModel(f"http://127.0.0.1:{srv.server_port}/v1",protocol="json")
             out=run_agent("hello",model,ROOT/"fixtures")
             self.assertEqual(out["answer"],"ok")
             self.assertEqual(out["usage"]["prompt_tokens"],10)
