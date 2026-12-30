@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+.skillhub/
+installed-skills/
+workspace/
+runs/
+*.log
+.env
+models/

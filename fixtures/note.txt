@@ -1,0 +1,2 @@
+Local inference protects confidential data.
+Skills make task execution reproducible.

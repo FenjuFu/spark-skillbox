@@ -1,0 +1,87 @@
+[
+  {
+    "id": "csv-sum",
+    "task": "Compute sum revenue in sales.csv",
+    "expected": [
+      "400"
+    ]
+  },
+  {
+    "id": "csv-mean",
+    "task": "Compute mean revenue in sales.csv",
+    "expected": [
+      "100"
+    ]
+  },
+  {
+    "id": "csv-count",
+    "task": "Compute count orders in sales.csv",
+    "expected": [
+      "4"
+    ]
+  },
+  {
+    "id": "csv-orders",
+    "task": "Compute sum orders in sales.csv",
+    "expected": [
+      "12"
+    ]
+  },
+  {
+    "id": "expense-sum",
+    "task": "Compute sum amount in expenses.csv",
+    "expected": [
+      "90"
+    ]
+  },
+  {
+    "id": "expense-mean",
+    "task": "Compute mean amount in expenses.csv",
+    "expected": [
+      "30"
+    ]
+  },
+  {
+    "id": "manual-restart",
+    "task": "Find keyword \"restart\" in manual.md",
+    "expected": [
+      "restart the controller"
+    ]
+  },
+  {
+    "id": "manual-port",
+    "task": "Find keyword \"port\" in manual.md",
+    "expected": [
+      "30000"
+    ]
+  },
+  {
+    "id": "manual-power",
+    "task": "Find keyword \"power\" in manual.md",
+    "expected": [
+      "five minutes"
+    ]
+  },
+  {
+    "id": "text-words",
+    "task": "Count words in note.txt",
+    "expected": [
+      "10"
+    ]
+  },
+  {
+    "id": "text-lines",
+    "task": "Count lines in note.txt",
+    "expected": [
+      "2"
+    ]
+  },
+  {
+    "id": "meeting-open",
+    "task": "List open action items in meeting.md",
+    "expected": [
+      "verify offline launch",
+      "record evaluation results"
+    ]
+  }
+]

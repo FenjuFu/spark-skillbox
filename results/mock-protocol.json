@@ -1,0 +1,848 @@
+{
+  "backend": "mock",
+  "model": "rule-based-protocol-stub",
+  "scope": "protocol-smoke-only",
+  "summary": {
+    "no_skills": {
+      "total": 12,
+      "passed": 0,
+      "completion_rate": 0.0,
+      "median_latency_ms": 0.01,
+      "mean_reported_tokens": null,
+      "token_usage_available_rows": 0,
+      "successful_skill_calls": 0
+    },
+    "skills": {
+      "total": 12,
+      "passed": 12,
+      "completion_rate": 1.0,
+      "median_latency_ms": 0.16999999999999998,
+      "mean_reported_tokens": null,
+      "token_usage_available_rows": 0,
+      "successful_skill_calls": 12
+    }
+  },
+  "rows": [
+    {
+      "id": "csv-sum",
+      "pass": false,
+      "status": "ok",
+      "answer": "Workspace skills unavailable in this condition.",
+      "backend": "mock",
+      "model": "rule-based-protocol-stub",
+      "skills_enabled": false,
+      "skills": {},
+      "trace": [
+        {
+          "type": "final",
+          "latency_ms": 0.1
+        }
+      ],
+      "latency_ms": 0.11,
+      "usage": null
+    },
+    {
+      "id": "csv-sum",
+      "pass": true,
+      "status": "ok",
+      "answer": "revenue sum = 400",
+      "backend": "mock",
+      "model": "rule-based-protocol-stub",
+      "skills_enabled": true,
+      "skills": {
+        "action-items": {
+          "description": "Extract Markdown unchecked task items. Args: file.",
+          "sha256": "0b68a49b0d23383c229af4e1544bd1f30cc739e4e479ee6c892500af000e5b98",
+          "source": "bundled-or-local"
+        },
+        "csv-summary": {
+          "description": "Summarize a CSV column (sum, mean, or count). Args: file,column,operation.",
+          "sha256": "0f3350e5320b70ff91c0aa5f083bb6f7bf69bc98cc946a8f3f392ad65a9e1b67",
+          "source": "bundled-or-local"
+        },
+        "document-search": {
+          "description": "Find literal keyword in a local Markdown or text file. Args: file,keyword.",
+          "sha256": "a75d6e0158df2d389b5d287ba22ca983388644ba2bca336c0f030bbd8a78f910",
+          "source": "bundled-or-local"
+        },
+        "text-stats": {
+          "description": "Count words, lines or characters of local UTF-8 text. Args: file,metric.",
+          "sha256": "7596429ecba3cc96b208ea97d68dff60833d281d7e1d65f9b376c4b4f72e53b9",
+          "source": "bundled-or-local"
+        }
+      },
+      "trace": [
+        {
+          "type": "skill",
+          "skill": "csv-summary",
+          "args": {
+            "file": "sales.csv",
+            "operation": "sum",
+            "column": "revenue"
+          },
+          "ok": true,
+          "result": "revenue sum = 400",
+          "latency_ms": 0.25
+        },
+        {
+          "type": "final",
+          "latency_ms": 0.01
+        }
+      ],
+      "latency_ms": 0.51,
+      "usage": null
+    },
+    {
+      "id": "csv-mean",
+      "pass": false,
+      "status": "ok",
+      "answer": "Workspace skills unavailable in this condition.",
+      "backend": "mock",
+      "model": "rule-based-protocol-stub",
+      "skills_enabled": false,
+      "skills": {},
+      "trace": [
+        {
+          "type": "final",
+          "latency_ms": 0.01
+        }
+      ],
+      "latency_ms": 0.01,
+      "usage": null
+    },
+    {
+      "id": "csv-mean",
+      "pass": true,
+      "status": "ok",
+      "answer": "revenue mean = 100",
+      "backend": "mock",
+      "model": "rule-based-protocol-stub",
+      "skills_enabled": true,
+      "skills": {
+        "action-items": {
+          "description": "Extract Markdown unchecked task items. Args: file.",
+          "sha256": "0b68a49b0d23383c229af4e1544bd1f30cc739e4e479ee6c892500af000e5b98",
+          "source": "bundled-or-local"
+        },
+        "csv-summary": {
+          "description": "Summarize a CSV column (sum, mean, or count). Args: file,column,operation.",
+          "sha256": "0f3350e5320b70ff91c0aa5f083bb6f7bf69bc98cc946a8f3f392ad65a9e1b67",
+          "source": "bundled-or-local"
+        },
+        "document-search": {
+          "description": "Find literal keyword in a local Markdown or text file. Args: file,keyword.",
+          "sha256": "a75d6e0158df2d389b5d287ba22ca983388644ba2bca336c0f030bbd8a78f910",
+          "source": "bundled-or-local"
+        },
+        "text-stats": {
+          "description": "Count words, lines or characters of local UTF-8 text. Args: file,metric.",
+          "sha256": "7596429ecba3cc96b208ea97d68dff60833d281d7e1d65f9b376c4b4f72e53b9",
+          "source": "bundled-or-local"
+        }
+      },
+      "trace": [
+        {
+          "type": "skill",
+          "skill": "csv-summary",
+          "args": {
+            "file": "sales.csv",
+            "operation": "mean",
+            "column": "revenue"
+          },
+          "ok": true,
+          "result": "revenue mean = 100",
+          "latency_ms": 0.04
+        },
+        {
+          "type": "final",
+          "latency_ms": 0.01
+        }
+      ],
+      "latency_ms": 0.2,
+      "usage": null
+    },
+    {
+      "id": "csv-count",
+      "pass": false,
+      "status": "ok",
+      "answer": "Workspace skills unavailable in this condition.",
+      "backend": "mock",
+      "model": "rule-based-protocol-stub",
+      "skills_enabled": false,
+      "skills": {},
+      "trace": [
+        {
+          "type": "final",
+          "latency_ms": 0.01
+        }
+      ],
+      "latency_ms": 0.01,
+      "usage": null
+    },
+    {
+      "id": "csv-count",
+      "pass": true,
+      "status": "ok",
+      "answer": "orders count = 4",
+      "backend": "mock",
+      "model": "rule-based-protocol-stub",
+      "skills_enabled": true,
+      "skills": {
+        "action-items": {
+          "description": "Extract Markdown unchecked task items. Args: file.",
+          "sha256": "0b68a49b0d23383c229af4e1544bd1f30cc739e4e479ee6c892500af000e5b98",
+          "source": "bundled-or-local"
+        },
+        "csv-summary": {
+          "description": "Summarize a CSV column (sum, mean, or count). Args: file,column,operation.",
+          "sha256": "0f3350e5320b70ff91c0aa5f083bb6f7bf69bc98cc946a8f3f392ad65a9e1b67",
+          "source": "bundled-or-local"
+        },
+        "document-search": {
+          "description": "Find literal keyword in a local Markdown or text file. Args: file,keyword.",
+          "sha256": "a75d6e0158df2d389b5d287ba22ca983388644ba2bca336c0f030bbd8a78f910",
+          "source": "bundled-or-local"
+        },
+        "text-stats": {
+          "description": "Count words, lines or characters of local UTF-8 text. Args: file,metric.",
+          "sha256": "7596429ecba3cc96b208ea97d68dff60833d281d7e1d65f9b376c4b4f72e53b9",
+          "source": "bundled-or-local"
+        }
+      },
+      "trace": [
+        {
+          "type": "skill",
+          "skill": "csv-summary",
+          "args": {
+            "file": "sales.csv",
+            "operation": "count",
+            "column": "orders"
+          },
+          "ok": true,
+          "result": "orders count = 4",
+          "latency_ms": 0.02
+        },
+        {
+          "type": "final",
+          "latency_ms": 0.01
+        }
+      ],
+      "latency_ms": 0.16,
+      "usage": null
+    },
+    {
+      "id": "csv-orders",
+      "pass": false,
+      "status": "ok",
+      "answer": "Workspace skills unavailable in this condition.",
+      "backend": "mock",
+      "model": "rule-based-protocol-stub",
+      "skills_enabled": false,
+      "skills": {},
+      "trace": [
+        {
+          "type": "final",
+          "latency_ms": 0.01
+        }
+      ],
+      "latency_ms": 0.01,
+      "usage": null
+    },
+    {
+      "id": "csv-orders",
+      "pass": true,
+      "status": "ok",
+      "answer": "orders sum = 12",
+      "backend": "mock",
+      "model": "rule-based-protocol-stub",
+      "skills_enabled": true,
+      "skills": {
+        "action-items": {
+          "description": "Extract Markdown unchecked task items. Args: file.",
+          "sha256": "0b68a49b0d23383c229af4e1544bd1f30cc739e4e479ee6c892500af000e5b98",
+          "source": "bundled-or-local"
+        },
+        "csv-summary": {
+          "description": "Summarize a CSV column (sum, mean, or count). Args: file,column,operation.",
+          "sha256": "0f3350e5320b70ff91c0aa5f083bb6f7bf69bc98cc946a8f3f392ad65a9e1b67",
+          "source": "bundled-or-local"
+        },
+        "document-search": {
+          "description": "Find literal keyword in a local Markdown or text file. Args: file,keyword.",
+          "sha256": "a75d6e0158df2d389b5d287ba22ca983388644ba2bca336c0f030bbd8a78f910",
+          "source": "bundled-or-local"
+        },
+        "text-stats": {
+          "description": "Count words, lines or characters of local UTF-8 text. Args: file,metric.",
+          "sha256": "7596429ecba3cc96b208ea97d68dff60833d281d7e1d65f9b376c4b4f72e53b9",
+          "source": "bundled-or-local"
+        }
+      },
+      "trace": [
+        {
+          "type": "skill",
+          "skill": "csv-summary",
+          "args": {
+            "file": "sales.csv",
+            "operation": "sum",
+            "column": "orders"
+          },
+          "ok": true,
+          "result": "orders sum = 12",
+          "latency_ms": 0.02
+        },
+        {
+          "type": "final",
+          "latency_ms": 0.01
+        }
+      ],
+      "latency_ms": 0.18,
+      "usage": null
+    },
+    {
+      "id": "expense-sum",
+      "pass": false,
+      "status": "ok",
+      "answer": "Workspace skills unavailable in this condition.",
+      "backend": "mock",
+      "model": "rule-based-protocol-stub",
+      "skills_enabled": false,
+      "skills": {},
+      "trace": [
+        {
+          "type": "final",
+          "latency_ms": 0.01
+        }
+      ],
+      "latency_ms": 0.01,
+      "usage": null
+    },
+    {
+      "id": "expense-sum",
+      "pass": true,
+      "status": "ok",
+      "answer": "amount sum = 90",
+      "backend": "mock",
+      "model": "rule-based-protocol-stub",
+      "skills_enabled": true,
+      "skills": {
+        "action-items": {
+          "description": "Extract Markdown unchecked task items. Args: file.",
+          "sha256": "0b68a49b0d23383c229af4e1544bd1f30cc739e4e479ee6c892500af000e5b98",
+          "source": "bundled-or-local"
+        },
+        "csv-summary": {
+          "description": "Summarize a CSV column (sum, mean, or count). Args: file,column,operation.",
+          "sha256": "0f3350e5320b70ff91c0aa5f083bb6f7bf69bc98cc946a8f3f392ad65a9e1b67",
+          "source": "bundled-or-local"
+        },
+        "document-search": {
+          "description": "Find literal keyword in a local Markdown or text file. Args: file,keyword.",
+          "sha256": "a75d6e0158df2d389b5d287ba22ca983388644ba2bca336c0f030bbd8a78f910",
+          "source": "bundled-or-local"
+        },
+        "text-stats": {
+          "description": "Count words, lines or characters of local UTF-8 text. Args: file,metric.",
+          "sha256": "7596429ecba3cc96b208ea97d68dff60833d281d7e1d65f9b376c4b4f72e53b9",
+          "source": "bundled-or-local"
+        }
+      },
+      "trace": [
+        {
+          "type": "skill",
+          "skill": "csv-summary",
+          "args": {
+            "file": "expenses.csv",
+            "operation": "sum",
+            "column": "amount"
+          },
+          "ok": true,
+          "result": "amount sum = 90",
+          "latency_ms": 0.02
+        },
+        {
+          "type": "final",
+          "latency_ms": 0.01
+        }
+      ],
+      "latency_ms": 0.12,
+      "usage": null
+    },
+    {
+      "id": "expense-mean",
+      "pass": false,
+      "status": "ok",
+      "answer": "Workspace skills unavailable in this condition.",
+      "backend": "mock",
+      "model": "rule-based-protocol-stub",
+      "skills_enabled": false,
+      "skills": {},
+      "trace": [
+        {
+          "type": "final",
+          "latency_ms": 0.01
+        }
+      ],
+      "latency_ms": 0.01,
+      "usage": null
+    },
+    {
+      "id": "expense-mean",
+      "pass": true,
+      "status": "ok",
+      "answer": "amount mean = 30",
+      "backend": "mock",
+      "model": "rule-based-protocol-stub",
+      "skills_enabled": true,
+      "skills": {
+        "action-items": {
+          "description": "Extract Markdown unchecked task items. Args: file.",
+          "sha256": "0b68a49b0d23383c229af4e1544bd1f30cc739e4e479ee6c892500af000e5b98",
+          "source": "bundled-or-local"
+        },
+        "csv-summary": {
+          "description": "Summarize a CSV column (sum, mean, or count). Args: file,column,operation.",
+          "sha256": "0f3350e5320b70ff91c0aa5f083bb6f7bf69bc98cc946a8f3f392ad65a9e1b67",
+          "source": "bundled-or-local"
+        },
+        "document-search": {
+          "description": "Find literal keyword in a local Markdown or text file. Args: file,keyword.",
+          "sha256": "a75d6e0158df2d389b5d287ba22ca983388644ba2bca336c0f030bbd8a78f910",
+          "source": "bundled-or-local"
+        },
+        "text-stats": {
+          "description": "Count words, lines or characters of local UTF-8 text. Args: file,metric.",
+          "sha256": "7596429ecba3cc96b208ea97d68dff60833d281d7e1d65f9b376c4b4f72e53b9",
+          "source": "bundled-or-local"
+        }
+      },
+      "trace": [
+        {
+          "type": "skill",
+          "skill": "csv-summary",
+          "args": {
+            "file": "expenses.csv",
+            "operation": "mean",
+            "column": "amount"
+          },
+          "ok": true,
+          "result": "amount mean = 30",
+          "latency_ms": 0.02
+        },
+        {
+          "type": "final",
+          "latency_ms": 0.01
+        }
+      ],
+      "latency_ms": 0.13,
+      "usage": null
+    },
+    {
+      "id": "manual-restart",
+      "pass": false,
+      "status": "ok",
+      "answer": "Workspace skills unavailable in this condition.",
+      "backend": "mock",
+      "model": "rule-based-protocol-stub",
+      "skills_enabled": false,
+      "skills": {},
+      "trace": [
+        {
+          "type": "final",
+          "latency_ms": 0.01
+        }
+      ],
+      "latency_ms": 0.01,
+      "usage": null
+    },
+    {
+      "id": "manual-restart",
+      "pass": true,
+      "status": "ok",
+      "answer": "L2: If the status light flashes amber, restart the controller.",
+      "backend": "mock",
+      "model": "rule-based-protocol-stub",
+      "skills_enabled": true,
+      "skills": {
+        "action-items": {
+          "description": "Extract Markdown unchecked task items. Args: file.",
+          "sha256": "0b68a49b0d23383c229af4e1544bd1f30cc739e4e479ee6c892500af000e5b98",
+          "source": "bundled-or-local"
+        },
+        "csv-summary": {
+          "description": "Summarize a CSV column (sum, mean, or count). Args: file,column,operation.",
+          "sha256": "0f3350e5320b70ff91c0aa5f083bb6f7bf69bc98cc946a8f3f392ad65a9e1b67",
+          "source": "bundled-or-local"
+        },
+        "document-search": {
+          "description": "Find literal keyword in a local Markdown or text file. Args: file,keyword.",
+          "sha256": "a75d6e0158df2d389b5d287ba22ca983388644ba2bca336c0f030bbd8a78f910",
+          "source": "bundled-or-local"
+        },
+        "text-stats": {
+          "description": "Count words, lines or characters of local UTF-8 text. Args: file,metric.",
+          "sha256": "7596429ecba3cc96b208ea97d68dff60833d281d7e1d65f9b376c4b4f72e53b9",
+          "source": "bundled-or-local"
+        }
+      },
+      "trace": [
+        {
+          "type": "skill",
+          "skill": "document-search",
+          "args": {
+            "file": "manual.md",
+            "keyword": "restart"
+          },
+          "ok": true,
+          "result": "L2: If the status light flashes amber, restart the controller.",
+          "latency_ms": 0.04
+        },
+        {
+          "type": "final",
+          "latency_ms": 0.02
+        }
+      ],
+      "latency_ms": 0.51,
+      "usage": null
+    },
+    {
+      "id": "manual-port",
+      "pass": false,
+      "status": "ok",
+      "answer": "Workspace skills unavailable in this condition.",
+      "backend": "mock",
+      "model": "rule-based-protocol-stub",
+      "skills_enabled": false,
+      "skills": {},
+      "trace": [
+        {
+          "type": "final",
+          "latency_ms": 0.01
+        }
+      ],
+      "latency_ms": 0.01,
+      "usage": null
+    },
+    {
+      "id": "manual-port",
+      "pass": true,
+      "status": "ok",
+      "answer": "L4: The default local service port is 30000.",
+      "backend": "mock",
+      "model": "rule-based-protocol-stub",
+      "skills_enabled": true,
+      "skills": {
+        "action-items": {
+          "description": "Extract Markdown unchecked task items. Args: file.",
+          "sha256": "0b68a49b0d23383c229af4e1544bd1f30cc739e4e479ee6c892500af000e5b98",
+          "source": "bundled-or-local"
+        },
+        "csv-summary": {
+          "description": "Summarize a CSV column (sum, mean, or count). Args: file,column,operation.",
+          "sha256": "0f3350e5320b70ff91c0aa5f083bb6f7bf69bc98cc946a8f3f392ad65a9e1b67",
+          "source": "bundled-or-local"
+        },
+        "document-search": {
+          "description": "Find literal keyword in a local Markdown or text file. Args: file,keyword.",
+          "sha256": "a75d6e0158df2d389b5d287ba22ca983388644ba2bca336c0f030bbd8a78f910",
+          "source": "bundled-or-local"
+        },
+        "text-stats": {
+          "description": "Count words, lines or characters of local UTF-8 text. Args: file,metric.",
+          "sha256": "7596429ecba3cc96b208ea97d68dff60833d281d7e1d65f9b376c4b4f72e53b9",
+          "source": "bundled-or-local"
+        }
+      },
+      "trace": [
+        {
+          "type": "skill",
+          "skill": "document-search",
+          "args": {
+            "file": "manual.md",
+            "keyword": "port"
+          },
+          "ok": true,
+          "result": "L4: The default local service port is 30000.",
+          "latency_ms": 0.02
+        },
+        {
+          "type": "final",
+          "latency_ms": 0.01
+        }
+      ],
+      "latency_ms": 0.1,
+      "usage": null
+    },
+    {
+      "id": "manual-power",
+      "pass": false,
+      "status": "ok",
+      "answer": "Workspace skills unavailable in this condition.",
+      "backend": "mock",
+      "model": "rule-based-protocol-stub",
+      "skills_enabled": false,
+      "skills": {},
+      "trace": [
+        {
+          "type": "final",
+          "latency_ms": 0.01
+        }
+      ],
+      "latency_ms": 0.01,
+      "usage": null
+    },
+    {
+      "id": "manual-power",
+      "pass": true,
+      "status": "ok",
+      "answer": "L3: Before maintenance, disconnect power and wait five minutes.",
+      "backend": "mock",
+      "model": "rule-based-protocol-stub",
+      "skills_enabled": true,
+      "skills": {
+        "action-items": {
+          "description": "Extract Markdown unchecked task items. Args: file.",
+          "sha256": "0b68a49b0d23383c229af4e1544bd1f30cc739e4e479ee6c892500af000e5b98",
+          "source": "bundled-or-local"
+        },
+        "csv-summary": {
+          "description": "Summarize a CSV column (sum, mean, or count). Args: file,column,operation.",
+          "sha256": "0f3350e5320b70ff91c0aa5f083bb6f7bf69bc98cc946a8f3f392ad65a9e1b67",
+          "source": "bundled-or-local"
+        },
+        "document-search": {
+          "description": "Find literal keyword in a local Markdown or text file. Args: file,keyword.",
+          "sha256": "a75d6e0158df2d389b5d287ba22ca983388644ba2bca336c0f030bbd8a78f910",
+          "source": "bundled-or-local"
+        },
+        "text-stats": {
+          "description": "Count words, lines or characters of local UTF-8 text. Args: file,metric.",
+          "sha256": "7596429ecba3cc96b208ea97d68dff60833d281d7e1d65f9b376c4b4f72e53b9",
+          "source": "bundled-or-local"
+        }
+      },
+      "trace": [
+        {
+          "type": "skill",
+          "skill": "document-search",
+          "args": {
+            "file": "manual.md",
+            "keyword": "power"
+          },
+          "ok": true,
+          "result": "L3: Before maintenance, disconnect power and wait five minutes.",
+          "latency_ms": 0.02
+        },
+        {
+          "type": "final",
+          "latency_ms": 0.01
+        }
+      ],
+      "latency_ms": 0.11,
+      "usage": null
+    },
+    {
+      "id": "text-words",
+      "pass": false,
+      "status": "ok",
+      "answer": "Workspace skills unavailable in this condition.",
+      "backend": "mock",
+      "model": "rule-based-protocol-stub",
+      "skills_enabled": false,
+      "skills": {},
+      "trace": [
+        {
+          "type": "final",
+          "latency_ms": 0.01
+        }
+      ],
+      "latency_ms": 0.01,
+      "usage": null
+    },
+    {
+      "id": "text-words",
+      "pass": true,
+      "status": "ok",
+      "answer": "words = 10",
+      "backend": "mock",
+      "model": "rule-based-protocol-stub",
+      "skills_enabled": true,
+      "skills": {
+        "action-items": {
+          "description": "Extract Markdown unchecked task items. Args: file.",
+          "sha256": "0b68a49b0d23383c229af4e1544bd1f30cc739e4e479ee6c892500af000e5b98",
+          "source": "bundled-or-local"
+        },
+        "csv-summary": {
+          "description": "Summarize a CSV column (sum, mean, or count). Args: file,column,operation.",
+          "sha256": "0f3350e5320b70ff91c0aa5f083bb6f7bf69bc98cc946a8f3f392ad65a9e1b67",
+          "source": "bundled-or-local"
+        },
+        "document-search": {
+          "description": "Find literal keyword in a local Markdown or text file. Args: file,keyword.",
+          "sha256": "a75d6e0158df2d389b5d287ba22ca983388644ba2bca336c0f030bbd8a78f910",
+          "source": "bundled-or-local"
+        },
+        "text-stats": {
+          "description": "Count words, lines or characters of local UTF-8 text. Args: file,metric.",
+          "sha256": "7596429ecba3cc96b208ea97d68dff60833d281d7e1d65f9b376c4b4f72e53b9",
+          "source": "bundled-or-local"
+        }
+      },
+      "trace": [
+        {
+          "type": "skill",
+          "skill": "text-stats",
+          "args": {
+            "file": "note.txt",
+            "metric": "words"
+          },
+          "ok": true,
+          "result": "words = 10",
+          "latency_ms": 0.01
+        },
+        {
+          "type": "final",
+          "latency_ms": 0.01
+        }
+      ],
+      "latency_ms": 0.09,
+      "usage": null
+    },
+    {
+      "id": "text-lines",
+      "pass": false,
+      "status": "ok",
+      "answer": "Workspace skills unavailable in this condition.",
+      "backend": "mock",
+      "model": "rule-based-protocol-stub",
+      "skills_enabled": false,
+      "skills": {},
+      "trace": [
+        {
+          "type": "final",
+          "latency_ms": 0.01
+        }
+      ],
+      "latency_ms": 0.01,
+      "usage": null
+    },
+    {
+      "id": "text-lines",
+      "pass": true,
+      "status": "ok",
+      "answer": "lines = 2",
+      "backend": "mock",
+      "model": "rule-based-protocol-stub",
+      "skills_enabled": true,
+      "skills": {
+        "action-items": {
+          "description": "Extract Markdown unchecked task items. Args: file.",
+          "sha256": "0b68a49b0d23383c229af4e1544bd1f30cc739e4e479ee6c892500af000e5b98",
+          "source": "bundled-or-local"
+        },
+        "csv-summary": {
+          "description": "Summarize a CSV column (sum, mean, or count). Args: file,column,operation.",
+          "sha256": "0f3350e5320b70ff91c0aa5f083bb6f7bf69bc98cc946a8f3f392ad65a9e1b67",
+          "source": "bundled-or-local"
+        },
+        "document-search": {
+          "description": "Find literal keyword in a local Markdown or text file. Args: file,keyword.",
+          "sha256": "a75d6e0158df2d389b5d287ba22ca983388644ba2bca336c0f030bbd8a78f910",
+          "source": "bundled-or-local"
+        },
+        "text-stats": {
+          "description": "Count words, lines or characters of local UTF-8 text. Args: file,metric.",
+          "sha256": "7596429ecba3cc96b208ea97d68dff60833d281d7e1d65f9b376c4b4f72e53b9",
+          "source": "bundled-or-local"
+        }
+      },
+      "trace": [
+        {
+          "type": "skill",
+          "skill": "text-stats",
+          "args": {
+            "file": "note.txt",
+            "metric": "lines"
+          },
+          "ok": true,
+          "result": "lines = 2",
+          "latency_ms": 0.08
+        },
+        {
+          "type": "final",
+          "latency_ms": 0.01
+        }
+      ],
+      "latency_ms": 0.2,
+      "usage": null
+    },
+    {
+      "id": "meeting-open",
+      "pass": false,
+      "status": "ok",
+      "answer": "Workspace skills unavailable in this condition.",
+      "backend": "mock",
+      "model": "rule-based-protocol-stub",
+      "skills_enabled": false,
+      "skills": {},
+      "trace": [
+        {
+          "type": "final",
+          "latency_ms": 0.01
+        }
+      ],
+      "latency_ms": 0.01,
+      "usage": null
+    },
+    {
+      "id": "meeting-open",
+      "pass": true,
+      "status": "ok",
+      "answer": "- Verify offline launch\n- Record evaluation results",
+      "backend": "mock",
+      "model": "rule-based-protocol-stub",
+      "skills_enabled": true,
+      "skills": {
+        "action-items": {
+          "description": "Extract Markdown unchecked task items. Args: file.",
+          "sha256": "0b68a49b0d23383c229af4e1544bd1f30cc739e4e479ee6c892500af000e5b98",
+          "source": "bundled-or-local"
+        },
+        "csv-summary": {
+          "description": "Summarize a CSV column (sum, mean, or count). Args: file,column,operation.",
+          "sha256": "0f3350e5320b70ff91c0aa5f083bb6f7bf69bc98cc946a8f3f392ad65a9e1b67",
+          "source": "bundled-or-local"
+        },
+        "document-search": {
+          "description": "Find literal keyword in a local Markdown or text file. Args: file,keyword.",
+          "sha256": "a75d6e0158df2d389b5d287ba22ca983388644ba2bca336c0f030bbd8a78f910",
+          "source": "bundled-or-local"
+        },
+        "text-stats": {
+          "description": "Count words, lines or characters of local UTF-8 text. Args: file,metric.",
+          "sha256": "7596429ecba3cc96b208ea97d68dff60833d281d7e1d65f9b376c4b4f72e53b9",
+          "source": "bundled-or-local"
+        }
+      },
+      "trace": [
+        {
+          "type": "skill",
+          "skill": "action-items",
+          "args": {
+            "file": "meeting.md"
+          },
+          "ok": true,
+          "result": "- Verify offline launch\n- Record evaluation results",
+          "latency_ms": 0.01
+        },
+        {
+          "type": "final",
+          "latency_ms": 0.01
+        }
+      ],
+      "latency_ms": 0.2,
+      "usage": null
+    }
+  ]
+}
